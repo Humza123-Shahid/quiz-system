@@ -1,0 +1,224 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif; /* Modern, clean font */
+  line-height: 1.6;
+  color: #333;
+}
+
+.landing-page-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Pushes footer to the bottom */
+  background: url('https://via.placeholder.com/1920x1080/4A00B7/FFFFFF?text=Abstract+Quiz+Background') no-repeat center center / cover;
+  /* Replace with your actual background image or video */
+  /* For an animated gradient background:
+     background: linear-gradient(135deg, #4A00B7 0%, #00C6FF 100%);
+     animation: gradientAnimation 15s ease infinite;
+  */
+  color: #fff; /* Default text color for hero section */
+  position: relative;
+}
+
+/* @keyframes gradientAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+} */
+
+
+.background-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent dark overlay */
+  z-index: 1; /* Ensures it's above background but below content */
+}
+
+/* Navbar */
+
+.logo {
+  font-size: 1.8em;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+
+/* Hero Section */
+.hero-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  flex-grow: 1; /* Allows it to take up available space */
+  padding: 0 40px;
+  position: relative; /* Above overlay */
+  z-index: 2;
+}
+
+.hero-headline {
+  font-size: 4.5em;
+  margin-bottom: 20px;
+  line-height: 1.1;
+  font-weight: 800; /* Extra bold */
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.hero-subheadline {
+  font-size: 1.6em;
+  margin-bottom: 50px;
+  max-width: 800px;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap; /* Allows buttons to wrap on smaller screens */
+  justify-content: center;
+}
+
+.primary-cta-btn,
+.secondary-cta-btn {
+  padding: 18px 40px;
+  border: none;
+  border-radius: 50px; /* Pill shape */
+  font-size: 1.3em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.primary-cta-btn {
+  background-color: #8bffb3; /* Bright primary color */
+  color: #0d2a4a; /* Dark text for contrast */
+}
+
+.primary-cta-btn:hover {
+  background-color: #5af090;
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+}
+
+.secondary-cta-btn {
+  background-color: transparent;
+  color: #fff;
+  border: 2px solid #fff; /* White border for subtle contrast */
+}
+
+.secondary-cta-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2); /* Slight white fill on hover */
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Features Section */
+.features-section {
+  background-color: #f8f8f8; /* Light background for this section */
+  color: #333;
+  padding: 80px 40px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 40px;
+  text-align: center;
+}
+
+.feature-item {
+  max-width: 300px;
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.feature-item:hover {
+  transform: translateY(-10px);
+}
+
+.feature-item i {
+  font-size: 3em;
+  color: #8bffb3; /* Icon color matching primary */
+  margin-bottom: 15px;
+  display: block; /* To center the icon text */
+}
+
+.feature-item h3 {
+  font-size: 1.6em;
+  margin-bottom: 10px;
+  color: #0d2a4a;
+}
+
+.feature-item p {
+  font-size: 1.1em;
+  color: #666;
+}
+
+
+@media (min-width: 1400px) {
+  .container {
+    max-width: 100%;
+  }
+}
+/* Media Queries for Responsiveness */
+@media (max-width: 1024px) {
+  .hero-headline {
+    font-size: 3.5em;
+  }
+  .hero-subheadline {
+    font-size: 1.4em;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-headline {
+    font-size: 2.8em;
+  }
+  .hero-subheadline {
+    font-size: 1.2em;
+  }
+  .cta-buttons {
+    flex-direction: column; /* Stack buttons vertically */
+    gap: 15px;
+  }
+  .primary-cta-btn,
+  .secondary-cta-btn {
+    width: 80%; /* Make buttons wider */
+    margin: 0 auto; /* Center buttons */
+    padding: 15px 30px;
+  }
+  .features-section {
+    padding: 60px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-headline {
+    font-size: 2em;
+  }
+  .hero-subheadline {
+    font-size: 1em;
+  }
+  .primary-cta-btn,
+  .secondary-cta-btn {
+    font-size: 1.1em;
+    padding: 12px 25px;
+  }
+  .logo {
+    font-size: 1.5em;
+  }
+
+  .features-section {
+    padding: 40px 15px;
+  }
+  .feature-item {
+    padding: 20px;
+  }
+}

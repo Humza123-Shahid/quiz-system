@@ -1,0 +1,77 @@
+.about-us-container {
+    font-family: 'Arial', sans-serif;
+    padding: 40px 20px;
+    margin: 0 auto;
+    color: #333;
+    line-height: 1.6;
+}
+
+.about-us-title {
+    text-align: center;
+    font-size: 2.8em;
+    color: #2c3e50;
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+}
+
+.about-us-content {
+    display: flex;
+    flex-direction: column; /* Default for smaller screens */
+    gap: 40px;
+    align-items: center;
+}
+
+@media (min-width: 768px) {
+    .about-us-content {
+        flex-direction: row; /* Side-by-side on larger screens */
+        justify-content: space-between;
+    }
+}
+
+.about-us-image-wrapper {
+    flex: 1;
+    min-width: 300px; /* Ensures image isn't too small */
+    display: flex;
+    justify-content: center;
+}
+
+.about-us-image {
+    max-width: 100%;
+    height: 50vh;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.about-us-text {
+    flex: 2; /* Takes more space than the image */
+    text-align: left;
+}
+
+.about-us-tagline {
+    font-size: 2em;
+    color: #3498db;
+    margin-bottom: 25px;
+    line-height: 1.3;
+}
+
+.about-us-paragraph {
+    margin-bottom: 20px;
+    font-size: 1.1em;
+}
+
+.about-us-cta-button {
+    background-color: #2ecc71; /* Green button */
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 20px;
+    display: inline-block; /* Allows text and padding to work well */
+}
+
+.about-us-cta-button:hover {
+    background-color: #27ae60;
+}
