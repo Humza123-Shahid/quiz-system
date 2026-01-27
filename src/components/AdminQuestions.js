@@ -28,9 +28,9 @@ const AdminQuestions = () => {
       item.qword.toLowerCase().includes(searchTerm.toLowerCase()) ||
       item.qcat.toLowerCase().includes(searchTerm.toLowerCase())
     );
-  const handleView = (id) => {
+  const handleView = (id,index) => {
     const dataitem=questions.find(da => da._id ==id)
-    navigate('getquestion', { state: { question:dataitem} });
+    navigate('getquestion', { state: { question:dataitem,idx:index} });
      
   };
   const handleEdit = (id) => {
@@ -90,14 +90,14 @@ const AdminQuestions = () => {
           </tr>
         </thead>
         <tbody>
-          {filteredData.map((row) => (
+          {filteredData.map((row,index) => (
             <tr key={row._id}>
-              <td>{row._id.toString()}</td>
+              <td>{index+1}</td>
               <td>{row.qword}</td>
               <td>{row.qcat}</td>
               <td style={{width:"30%"}}>
                 <button style={{ marginRight: "8px", color: "white",backgroundColor:"blue"}} onClick={()=>
-                  handleView(row._id)}>
+                  handleView(row._id,index)}>
                 View
               </button>
               <button onClick={() => handleEdit(row._id)} style={{ marginRight: "8px",color:"white",backgroundColor:"green" }}>

@@ -26,9 +26,9 @@ const AdminQuizzes = () => {
     const filteredData = quizzes2.filter(item =>
         item.type?.toLowerCase().includes(searchTerm.toLowerCase())
       );
-      const handleView = (id) => {
+      const handleView = (id,index) => {
     const dataitem=quizzes2.find(da => da._id ==id)
-    navigate('getquiz', { state: { quizzes2:dataitem} });
+    navigate('getquiz', { state: { quizzes2:dataitem,idx:index} });
      
   };
   const handleEdit = (id) => {
@@ -91,15 +91,15 @@ const AdminQuizzes = () => {
               </tr>
             </thead>
             <tbody>
-              {filteredData.map((row) => (
+              {filteredData.map((row,index) => (
                 <tr key={row._id}>
-                  <td>{row._id.toString()}</td>
+                  <td>{index+1}</td>
                   <td>{row.type}</td>
                   <td>{row.user_class}</td>
                   <td>{row.totalquestion}</td>
                   <td style={{width:"30%"}}>
                     <button style={{ marginRight: "8px", color: "white",backgroundColor:"blue"}} onClick={()=>
-                      handleView(row._id)}>
+                      handleView(row._id,index)}>
                     View
                   </button>
                   <button onClick={() => handleEdit(row._id)} style={{ marginRight: "8px",color:"white",backgroundColor:"green" }}>

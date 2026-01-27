@@ -7,6 +7,7 @@ const ViewAdminQuestions = () => {
       const {options,getOptions}=context;
     const location = useLocation();
     const Question=location.state?.question || {};
+    const index=location.state?.idx || 0;
     const [filteredOptions, setFilteredOptions] = useState([]);
     console.log(Question)
   //const allOptions=location.state?.option;
@@ -36,7 +37,7 @@ useEffect(() => {
         </thead>
         <tbody>
             <tr key={Question._id}>
-              <td>{Question._id.toString()}</td>
+              <td>{index+1}</td>
               <td>{Question.qword}</td>
               <td>{Question.qcat}</td>
               <td>{Question.tfspecified?"true":"false"}</td>

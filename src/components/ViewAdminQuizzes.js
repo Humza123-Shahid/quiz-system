@@ -4,6 +4,8 @@ import { useLocation } from 'react-router-dom';
 const ViewAdminQuizzes = () => {
      const location = useLocation();
     const Quiz=location.state?.quizzes2 || {};
+        const index=location.state?.idx || 0;
+
   return (
     <div>
       <h1 className="ms-4">User Data</h1>
@@ -19,7 +21,7 @@ const ViewAdminQuizzes = () => {
         </thead>
         <tbody>
             <tr key={Quiz._id}>
-              <td>{Quiz._id.toString()}</td>
+              <td>{index+1}</td>
               <td>{Quiz.type}</td>
               <td>{Quiz.user_class}</td>
               <td>{Quiz.totalquestion}</td>
